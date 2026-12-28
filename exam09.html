@@ -408,12 +408,17 @@ function setup(s){
    const m=Math.min(99,Math.round((Date.now()-(S.t0||Date.now()))/60000));
    const ans=Object.keys(Q).map(n=>S.a[n]===undefined?'-':L[S.a[n]]).join('');
    const msg=$('#smsg');sb.disabled=true;msg.textContent='Sending... please wait.';
-   try{
-    const u=API+'?exam='+T.n+'&code='+encodeURIComponent(S.name||getCode())+'&a='+ans+'&m='+m;
-    const r=await fetch(u);const j=await r.json();
-    if(!j.ok){msg.textContent=j.err||'The server said no. Check your code.';sb.disabled=false;return}
-    S.res={key:j.key.split('').map(c=>L.indexOf(c)),why:j.why,score:j.score};
-    S.sub=true;S.used=m+' min';applyRes();save();show(cur);toast('Submitted ✔  Score '+nOk()+' / '+NQ);
+   if(!S.sid){S.sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);save()}
+      const u=API+'?exam='+T.n+'&code='+encodeURIComponent(S.name||getCode())+'&a='+ans+'&m='+m+'&sid='+S.sid;
+      let j=null,lastErr=null;
+      for(let k=0;k<3&&!j;k++){
+       try{msg.textContent=k?'Trying again ('+(k+1)+'/3)...':'Sending... please wait.';const r=await fetch(u);j=await r.json()}catch(e){lastErr=e;await new Promise(z=>setTimeout(z,1500))}
+      }
+      try{
+       if(!j)throw lastErr||new Error('no response');
+       if(!j.ok){msg.textContent=j.err||'The server said no. Check your code.';sb.disabled=false;return}
+       S.res={key:j.key.split('').map(c=>L.indexOf(c)),why:j.why,score:j.score};
+       S.sub=true;S.used=m+' min';applyRes();save();show(cur);toast('Submitted ✔  Score '+nOk()+' / '+NQ);
    }catch(e){msg.textContent='Could not reach the server. Your answers are saved on this device. Check the internet and press Submit again.';sb.disabled=false}
   };
   const cp=$('#cp');if(cp){cp.onclick=()=>{try{navigator.clipboard.writeText(resultText());$('#cm').textContent='Copied ✔'}catch(e){$('#cm').textContent='Use Download instead'}};
