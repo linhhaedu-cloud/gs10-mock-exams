@@ -409,7 +409,7 @@ function setup(s){
    const ans=Object.keys(Q).map(n=>S.a[n]===undefined?'-':L[S.a[n]]).join('');
    const msg=$('#smsg');sb.disabled=true;msg.textContent='Sending... please wait.';
    if(!S.sid){S.sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);save()}
-      const u=API+'?exam='+T.n+'&code='+encodeURIComponent(S.name||getCode())+'&a='+ans+'&m='+m+'&sid='+S.sid;
+      const u=API+'?exam='+T.n+'&code='+encodeURIComponent(S.name||getCode())+'&a='+ans+'&m='+m+'&subid='+S.sid;
       let j=null,lastErr=null;
       for(let k=0;k<3&&!j;k++){
        try{msg.textContent=k?'Trying again ('+(k+1)+'/3)...':'Sending... please wait.';const r=await fetch(u);j=await r.json()}catch(e){lastErr=e;await new Promise(z=>setTimeout(z,1500))}
