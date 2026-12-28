@@ -360,7 +360,7 @@ function qHtml(q){
 }
 const R={
 cover:s=>`<div class="cover"><span class="kick">MOCK EXAM</span><h1>${s.h}</h1><p>${s.sub}</p>
-<p style="margin-top:1rem"><input type="text" id="nm" placeholder="Your code" value="${(getCode()||S.name||'').replace(/"/g,'&quot;')}" style="font-size:1.1rem;text-align:center;width:16rem"></p>
+<p style="margin-top:1rem"><input type="text" id="nm" placeholder="Your full name" value="${(getCode()||S.name||'').replace(/"/g,'&quot;')}" style="font-size:1.1rem;text-align:center;width:16rem"></p>
 <p><button class="btn" id="go" style="background:var(--lime);color:var(--ink);font-size:1.1rem;padding:.6rem 2rem">${S.t0?'Continue':'Start the exam'}</button></p>
 <div class="quests"><span>📝 50 questions</span><span>⏱ 60 minutes</span><span>🎧 Listening plays twice</span></div>
 <p style="margin-top:.8rem"><small>Choose one answer for each question. You can change your answer. Your answers are sent to your teacher and the correct answers and reasons appear only after you press <b>Submit</b> on the last page. You need the internet to submit.</small></p></div>`,
@@ -393,7 +393,7 @@ function resultText(){
 function setup(s){
  if(s.t==='cover'){
   $('#nm').oninput=e=>{S.name=e.target.value.trim();setCode(S.name);save()};
-  $('#go').onclick=()=>{S.name=$('#nm').value.trim();if(!S.name){toast('Please type your code first');return}setCode(S.name);if(!S.t0)S.t0=Date.now();save();tick();show(cur+1)};
+  $('#go').onclick=()=>{S.name=$('#nm').value.trim();if(!S.name){toast('Please type your full name first');return}setCode(S.name);if(!S.t0)S.t0=Date.now();save();tick();show(cur+1)};
  }
  if(s.t==='rd'){
   $$('.opt',stage).forEach(b=>b.onclick=()=>{
@@ -416,7 +416,7 @@ function setup(s){
       }
       try{
        if(!j)throw lastErr||new Error('no response');
-       if(!j.ok){msg.textContent=j.err||'The server said no. Check your code.';sb.disabled=false;return}
+       if(!j.ok){msg.textContent=j.err||'The server said no. Check your name.';sb.disabled=false;return}
        S.res={key:j.key.split('').map(c=>L.indexOf(c)),why:j.why,score:j.score};
        S.sub=true;S.used=m+' min';applyRes();save();show(cur);toast('Submitted ✔  Score '+nOk()+' / '+NQ);
    }catch(e){msg.textContent='Could not reach the server. Your answers are saved on this device. Check the internet and press Submit again.';sb.disabled=false}
